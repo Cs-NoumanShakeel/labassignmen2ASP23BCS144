@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe | Checkout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #faf6f2;
+    }
+    .brand-header {
+      font-family: 'Playfair Display', serif;
+      color: #3e2723;
+    }
+    .progressbar {
+      display: flex;
+      justify-content: space-between;
+      list-style: none;
+      padding: 0;
+      margin-bottom: 2rem;
+    }
+    .progressbar li {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      font-weight: 500;
+      color: #a6845e;
+      letter-spacing: 1px;
+    }
+    .progressbar li.active, .progressbar li.completed {
+      color: #3e2723;
+    }
+    .progressbar li::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      right: -50%;
+      top: 50%;
+      height: 2px;
+      background: #d8c5aa;
+      z-index: -1;
+      transform: translateY(-50%);
+    }
+    .progressbar li:last-child::after {
+      display: none;
+    }
+    @media (max-width: 576px) {
+      .progressbar {
+        flex-direction: column;
+      }
+      .progressbar li::after {
+        display: none;
+      }
+    }
+    .bg-cafe {
+      background-color: #fff0dc;
+    }
+    .summary-card {
+      border: 1px solid #e2bf84;
+      box-shadow: 0 2px 8px rgba(214, 186, 136, 0.1);
+    }
+    .list-group-item {
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      color: #4b3013;
+    }
+    .order-total {
+      font-weight: bold;
+      color: #3e2723;
+      font-size: 1.2rem;
+    }
+    .btn-cafe {
+      background: #a6845e;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      border-radius: 30px;
+      letter-spacing: .8px;
+    }
+    .btn-cafe:disabled,
+    .btn-cafe.disabled {
+      background: #e1c09a;
+      color: #fff;
+    }
+    label {
+      color: #7e5d3b;
+    }
+    .form-check-input:checked {
+      background-color: #a6845e;
+      border-color: #a6845e;
+    }
+    .input-group-text {
+      background: #f3e2cd;
+      border: 1px solid #e4c69a;
+      color: #7e5d3b;
+    }
+    .form-floating>.form-control:focus, .form-floating>.form-select:focus {
+      border-color: #a6845e;
+      box-shadow: 0 0 0 .2rem rgba(166,132,94,.2);
+    }
+    .sticky-summary {
+      position: sticky;
+      top: 2rem;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container py-4">
+    <!-- Brand Header -->
+    <div class="mb-4 text-center">
+      <h1 class="brand-header">Cafe Checkout</h1>
+      <div style="color:#a6845e;font-size:1.2rem;">Spend the sweetest moments in our cafe</div>
+    </div>
+    <!-- Progress Bar -->
+    <ul class="progressbar mb-4">
+      <li class="completed">Cart</li>
+      <li class="completed">Address</li>
+      <li class="active">Payment</li>
+      <li>Review</li>
+    </ul>
+    <!-- Main Checkout Grid -->
+    <div class="row g-4">
+      <!-- Form Column -->
+      <div class="col-12 col-md-7">
+        <form class="needs-validation" id="checkoutForm" novalidate>
+          <div class="card mb-4 bg-cafe border-0 shadow-sm">
+            <div class="card-body">
+              <h3 class="mb-3">Customer & Shipping Information</h3>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="fullname" placeholder="Full Name" required>
+                    <label for="fullname">Full Name</label>
+                    <div class="invalid-feedback">Full name required.</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="email" placeholder="Email" required>
+                    <label for="email">Email address</label>
+                    <div class="invalid-feedback">Valid email required.</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="tel" class="form-control" id="phone" placeholder="Phone" required pattern="\d{10,}">
+                    <label for="phone">Phone</label>
+                    <div class="invalid-feedback">Phone required.</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="address" placeholder="Address" required>
+                    <label for="address">Address</label>
+                    <div class="invalid-feedback">Address required.</div>
+                  </div>
+                </div>
+                <div class="col-md-5">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="city" placeholder="City" required>
+                    <label for="city">City</label>
+                    <div class="invalid-feedback">City required.</div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="postal" placeholder="Postal Code" required pattern="[0-9A-Za-z ]{5,}">
+                    <label for="postal">Postal Code</label>
+                    <div class="invalid-feedback">Postal code required.</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-floating">
+                    <select class="form-select" id="country" required>
+                      <option selected disabled value="">Country</option>
+                      <option>United States</option>
+                      <option>United Kingdom</option>
+                      <option>Canada</option>
+                      <option>Australia</option>
+                      <option>Pakistan</option>
+                    </select>
+                    <label for="country">Country</label>
+                    <div class="invalid-feedback">Please select a country.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="sameAsShipping">
+                    <label class="form-check-label" for="sameAsShipping">
+                      Billing address same as shipping
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- PaymentSection -->
+          <div class="card mb-4 bg-cafe border-0 shadow-sm">
+            <div class="card-body">
+              <h3 class="mb-3">Payment</h3>
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="paymentType" id="payCard" value="card" checked data-bs-toggle="collapse" data-bs-target="#cardFields" aria-expanded="true" aria-controls="cardFields">
+                    <label class="form-check-label" for="payCard">Card</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="paymentType" id="payCOD" value="cod" data-bs-toggle="collapse" data-bs-target="#cardFields" aria-controls="cardFields">
+                    <label class="form-check-label" for="payCOD">Cash on Delivery</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="paymentType" id="payWallet" value="wallet" data-bs-toggle="collapse" data-bs-target="#cardFields" aria-controls="cardFields">
+                    <label class="form-check-label" for="payWallet">Wallet</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="collapse show" id="cardFields">
+                    <div class="row g-3 mt-0">
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input type="text" class="form-control" id="cardname" placeholder="Cardholder Name" required>
+                          <label for="cardname">Cardholder Name</label>
+                          <div class="invalid-feedback">Cardholder name required.</div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input type="text" class="form-control" id="cardnumber" placeholder="Card Number" pattern="\d{16}" maxlength="16">
+                          <label for="cardnumber">Card Number</label>
+                          <div class="invalid-feedback">Card number required (16 digits)</div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input type="text" class="form-control" id="expiry" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" maxlength="5">
+                          <label for="expiry">Exp. (MM/YY)</label>
+                          <div class="invalid-feedback">Expiry MM/YY required.</div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input type="text" class="form-control" id="cvv" placeholder="CVV" pattern="\d{3,4}" maxlength="4">
+                          <label for="cvv">CVV</label>
+                          <div class="invalid-feedback">CVV required.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 mt-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                    <label class="form-check-label" for="termsCheck">
+                      I accept the <a href="#" style="color: #a6845e; text-decoration:underline;">terms & conditions</a>
+                    </label>
+                    <div class="invalid-feedback">You must accept the terms to continue.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-cafe btn-lg mt-2 w-100" type="submit" id="placeOrderBtn" disabled>Place Order</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <!-- Order Summary Column -->
+      <div class="col-12 col-md-5">
+        <div class="summary-card card bg-cafe shadow-sm sticky-summary">
+          <div class="card-body">
+            <h4 class="mb-3">Order Summary</h4>
+            <ul class="list-group mb-3">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Classic Cappuccino</span>
+                <span>2 x <span class="fw-bold">₨400</span></span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Chocolate Croissant</span>
+                <span>1 x <span class="fw-bold">₨250</span></span>
+              </li>
+            </ul>
+            <div class="d-flex justify-content-between mb-1">
+              <span>Subtotal</span>
+              <span>₨1050</span>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span>Shipping</span>
+              <span>₨70</span>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span>Tax</span>
+              <span>₨38</span>
+            </div>
+            <div class="d-flex justify-content-between order-total mb-4 pb-3 border-bottom">
+              <span>Total</span>
+              <span>₨1158</span>
+            </div>
+            <div class="input-group mb-2 mt-2">
+              <input type="text" class="form-control" placeholder="Coupon Code" aria-label="Coupon Code">
+              <button class="btn btn-cafe" type="button">Apply</button>
+            </div>
+            <small class="text-muted">Coupon functionality is not available in demo.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Payment Section Toggle
+    document.querySelectorAll('input[name="paymentType"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const cardFields = document.getElementById('cardFields');
+        if(this.value === 'card') {
+          cardFields.classList.add('show');
+        } else {
+          cardFields.classList.remove('show');
+        }
+      });
+    });
+    // Terms Checkbox Enable Button
+    const termsCheck = document.getElementById('termsCheck');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+    termsCheck.addEventListener('change', function() {
+      placeOrderBtn.disabled = !this.checked;
+    });
+    // --- JQUERY VALIDATION ---
+    $(function() {
+      function validateField(el, isValid, message) {
+        let $el = $(el);
+        if (isValid) {
+          $el.removeClass('is-invalid').addClass('is-valid');
+          $el.next('.invalid-feedback').hide();
+        } else {
+          $el.removeClass('is-valid').addClass('is-invalid');
+          // Only append message if not already present
+          let $msg = $el.next('.invalid-feedback');
+          $msg.text(message);
+          $msg.show();
+        }
+      }
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+      function validatePhone(phone) {
+        return /^\d{10,}$/.test(phone);
+      }
+      function validatePostal(postal) {
+        return /^\d{4,6}$/.test(postal);
+      }
+      // Real-time and Submission Validation
+      $('#fullname').on('input', function() {
+        validateField(this, this.value.trim().length >= 3, 'Full name must have at least 3 characters');
+      });
+      $('#email').on('input', function() {
+        validateField(this, validateEmail(this.value.trim()), 'Enter valid email');
+      });
+      $('#phone').on('input', function() {
+        validateField(this, validatePhone(this.value.trim()), 'Enter valid phone (10+ digits)');
+      });
+      $('#address').on('input', function() {
+        validateField(this, this.value.trim().length > 0, 'Address required');
+      });
+      $('#city').on('input', function() {
+        validateField(this, this.value.trim().length > 0, 'City required');
+      });
+      $('#postal').on('input', function() {
+        validateField(this, validatePostal(this.value.trim()), 'Postal code required (4-6 digits)');
+      });
+      $('#country').on('change', function() {
+        validateField(this, this.value !== '', 'Select country');
+      });
+      $('input[name="paymentType"]').on('change', function() {
+        let val = $('input[name="paymentType"]:checked').val();
+        if (val) {
+          $('input[name="paymentType"]').removeClass('is-invalid');
+          $('input[name="paymentType"]').parent().find('.invalid-feedback').hide();
+        }
+      });
+      // Card fields validation only if card selected
+      function validateCardFields() {
+        let cardSelected = $('input[name="paymentType"]:checked').val() === 'card';
+        if (!cardSelected) {
+          $('#cardname,#cardnumber,#expiry,#cvv').removeClass('is-invalid is-valid');
+          $('#cardname,#cardnumber,#expiry,#cvv').next('.invalid-feedback').hide();
+          return true;
+        }
+        const nameOk = $('#cardname').val().trim().length > 0;
+        validateField('#cardname', nameOk, 'Cardholder name required');
+
+        const numberOk = /^\d{16}$/.test($('#cardnumber').val().trim());
+        validateField('#cardnumber', numberOk, 'Card number must be 16 digits');
+
+        const expiryOk = /^(0[1-9]|1[0-2])\/[0-9]{2}$/.test($('#expiry').val().trim());
+        validateField('#expiry', expiryOk, 'MM/YY required, e.g. 09/28');
+
+        const cvvOk = /^\d{3,4}$/.test($('#cvv').val().trim());
+        validateField('#cvv', cvvOk, 'CVV required (3-4 digits)');
+
+        return nameOk && numberOk && expiryOk && cvvOk;
+      }
+      $('#cardname,#cardnumber,#expiry,#cvv').on('input', validateCardFields);
+      $('#checkoutForm').on('submit', function(e) {
+        let valid = true;
+        // Validate all fields
+        if ($('#fullname').val().trim().length < 3) { valid = false; validateField('#fullname',false,'Full name must have at least 3 characters'); }
+        if (!validateEmail($('#email').val().trim())) { valid = false; validateField('#email',false,'Enter valid email'); }
+        if (!validatePhone($('#phone').val().trim())) { valid = false; validateField('#phone',false,'Enter valid phone (10+ digits)'); }
+        if ($('#address').val().trim().length == 0) { valid = false; validateField('#address',false,'Address required'); }
+        if ($('#city').val().trim().length == 0) { valid = false; validateField('#city',false,'City required'); }
+        if (!validatePostal($('#postal').val().trim())) { valid = false; validateField('#postal',false,'Postal code required (4-6 digits)'); }
+        if ($('#country').val() === '') { valid = false; validateField('#country',false,'Select country'); }
+        // Payment type
+        if (!$('input[name="paymentType"]:checked').val()) {
+          valid = false;
+          $('input[name="paymentType"]').addClass('is-invalid');
+          $('input[name="paymentType"]').parent().find('.invalid-feedback').show().text('Choose payment method');
+        }
+        // Card fields only if Card selected
+        let cardFieldsValid = validateCardFields();
+        if (!cardFieldsValid) valid = false;
+        // Terms checkbox
+        if (!$('#termsCheck').is(':checked')) {
+          valid = false;
+          $('#termsCheck').addClass('is-invalid');
+          $('#termsCheck').parent().find('.invalid-feedback').show().text('You must accept the terms to continue.');
+        } else {
+          $('#termsCheck').removeClass('is-invalid').addClass('is-valid');
+          $('#termsCheck').parent().find('.invalid-feedback').hide();
+        }
+        if (!valid){
+          e.preventDefault();
+          // Find and scroll to first .is-invalid
+          let $firstInvalid = $('.is-invalid:visible').first();
+          if ($firstInvalid.length > 0) {
+            $('html, body').animate({ scrollTop: $firstInvalid.offset().top - 100 }, 400);
+            $firstInvalid.focus();
+          }
+        }
+      });
+     
+      $('#checkoutForm input, #checkoutForm select').on('change input', function() {
+        if ($(this).hasClass('is-invalid')) {
+          $(this).removeClass('is-invalid').addClass('is-valid');
+          $(this).next('.invalid-feedback').hide();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
